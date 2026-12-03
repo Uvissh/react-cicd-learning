@@ -1,6 +1,7 @@
 
 import js from '@eslint/js';
 import globals from 'globals';
+import react from 'eslint-plugin-react';
 
 export default [
   {
@@ -18,8 +19,20 @@ export default [
       },
       globals: globals.browser
     },
+    plugins: {
+      react
+    },
     rules: {
-      ...js.configs.recommended.rules
+      ...js.configs.recommended.rules,
+      ...react.configs.recommended.rules,
+      'react/jsx-uses-react': 'error',
+      'react/jsx-uses-vars': 'error',
+      'react/react-in-jsx-scope': 'off'
+    },
+    settings: {
+      react: {
+        version: 'detect'
+      }
     }
   }
 ];
