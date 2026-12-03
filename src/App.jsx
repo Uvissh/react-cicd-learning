@@ -8,7 +8,7 @@ function App() {
     <div>
       <h1>My First React CI/CD App 🚀</h1>
 
-      <p>Hello bro! I am learning React.</p>
+      <p>Hello bro! I am learning React,js,node.js</p>
 
       <h2>Counter: {count}</h2>
 
