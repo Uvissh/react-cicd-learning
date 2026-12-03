@@ -1,5 +1,5 @@
 
-name: React CI Pipeline
+name: React CI CD Pipeline
 
 on:
   push:
@@ -12,8 +12,13 @@ on:
 
   workflow_dispatch:
 
+# Permissions required for GitHub Pages deployment
+permissions:
+  contents: read
+
 jobs:
-  build-and-lint:
+  build:
+    name: Build and Test
     runs-on: ubuntu-latest
 
     steps:
@@ -33,3 +38,32 @@ jobs:
 
       - name: Build React application
         run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload build artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+
+    if: github.event_name != 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
