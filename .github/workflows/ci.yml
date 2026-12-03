@@ -14,7 +14,8 @@ on:
 
 # Permissions required for GitHub Pages deployment
 permissions:
-  contents: read
+      contents: read
+      pages: read
 
 jobs:
   build:
